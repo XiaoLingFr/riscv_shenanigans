@@ -6,6 +6,10 @@ void putchar(char ch){
     syscall(SYS_PUTCHAR, ch, 0, 0);
 }
 
+void getchar(){
+    return syscall(SYS_GETCHAR, 0, 0, 0);
+}
+
 void puts(const char* str){
     size_t index = 0;
     while(str[index] != '\0'){

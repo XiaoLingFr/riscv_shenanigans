@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "common.h"
 #include "paging.h"
+#include "disk.h"
 
 #define PROCESS_MAX 256
 

@@ -23,5 +23,6 @@ int strcmp(const char *s1, const char *s2);
 void *memmove(void *dest, const void *src, size_t n);
 
 void putchar(char ch);
+long getchar(void);
 void puts(const char* str);
 void printf(const char *fmt, ...);

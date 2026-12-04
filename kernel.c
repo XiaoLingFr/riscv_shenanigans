@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "common.h"
 #include "paging.h"
+#include "disk.h"
 
 extern char _binary_userland_shell_bin_start[], _binary_userland_shell_bin_size[];
 
@@ -33,6 +34,15 @@ void kernel_main(){
 
     memset(__bss, '\0', (size_t)((uintptr_t)__bss_end - (uintptr_t)__bss));
     WRITE_CSR(stvec, (uint32_t) kernel_entry);
+    virtio_blk_init();
+
+    char buf[SECTOR_SIZE];
+    read_write_disk(buf, 0, false /* read from the disk */);
+    printf("first sector: %s\n", buf);
+
+    strcpy(buf, "hello from kernel!!!\n");
+    read_write_disk(buf, 0, true /* write to the disk */);
+
         //note: we should probably implement a dynamic reader instead of a fixed free ram size.
     
         //set something as idle process
@@ -73,6 +83,17 @@ void handle_syscall(struct trap_frame *f) {
     switch (f->a3) {
         case SYS_PUTCHAR:
             putchar(f->a0);
+            break;
+        case SYS_GETCHAR:
+            while (1) {
+                long ch = getchar();
+                if (ch >= 0) {
+                    f->a0 = ch;
+                    break;
+                }
+
+                yield();
+            }
             break;
         case SYS_EXIT:
             printf("Process %d exited with status: %x\n", current_process->pid, f->a1);

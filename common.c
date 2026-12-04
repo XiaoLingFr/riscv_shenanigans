@@ -8,6 +8,11 @@ void putchar(char ch){
     return;
 }
 
+long getchar(void) {
+    struct sbiret ret = sbi_call(0, 0, 0, 0, 0, 0, 0, 2);
+    return ret.error;
+}
+
 void puts(const char* str){
     size_t index = 0;
     while(str[index] != '\0'){
