@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "common.h"
+#include "paging.h"
 
 pcb_t *idle_process;
 pcb_t *current_process;
@@ -37,9 +38,6 @@ void proc_b_entry(void) {
 void handle_trap(struct trap_frame *f);
 void kernel_entry(void);
 paddr_t alloc_pages(size_t n);
-
-extern char __bss[], __bss_end[], __stack_top[];
-extern char __free_ram[], __free_ram_end[];
 
 paddr_t alloc_pages(size_t n){
     static paddr_t next_paddr = (paddr_t) __free_ram; //pointer persists

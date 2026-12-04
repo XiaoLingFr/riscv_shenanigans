@@ -1,6 +1,7 @@
 #include "common.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "kernel_utils.h"
 void putchar(char ch){
     sbi_call(ch, 0, 0, 0, 0, 0, 0, 1);
     return;

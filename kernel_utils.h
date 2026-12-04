@@ -1,8 +1,7 @@
 #pragma once
-
-#include "common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "common.h"
 
 #define PANIC(fmt, ...)                                                         \
     do{                                                                         \
@@ -65,3 +64,8 @@ struct trap_frame {
         uint32_t __tmp = (value);                                              \
         __asm__ __volatile__("csrw " #reg ", %0" ::"r"(__tmp));                \
     } while (0)
+
+paddr_t alloc_pages(size_t n);
+
+extern char __bss[], __bss_end[], __stack_top[];
+extern char __free_ram[], __free_ram_end[];

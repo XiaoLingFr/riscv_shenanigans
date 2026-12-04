@@ -1,7 +1,8 @@
      VMA      LMA     Size Align Out     In      Symbol
        0        0 80200000     1 . = 0x80200000
-80200000 80200000      a5a     4 .text
-80200000 80200000        e     2         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.text.boot)
+80200000        0        0     1 __kernel_base = .
+80200000 80200000      b5a     4 .text
+80200000 80200000        e     2         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.text.boot)
 80200000 80200000        0     1                 .L0 
 80200000 80200000        0     1                 .L0 
 80200000 80200000        0     1                 $xrv32i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
@@ -9,7 +10,7 @@
 80200000 80200000        e     1                 boot
 8020000e 8020000e        0     1                 .L0 
 8020000e 8020000e        0     1                 .L0 
-80200010 80200010      5a0     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.text)
+80200010 80200010      5a0     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.text)
 80200010 80200010        0     1                 .L0 
 80200010 80200010        0     1                 .L0 
 80200010 80200010        0     1                 $xrv32i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
@@ -158,7 +159,7 @@
 802005ae 802005ae        0     1                 .L0 
 802005b0 802005b0        0     1                 .L0 
 802005b0 802005b0        0     1                 .L0 
-802005b0 802005b0      33a     2         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2077d2.o:(.text)
+802005b0 802005b0      33a     2         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2c73b3.o:(.text)
 802005b0 802005b0        0     1                 .L0 
 802005b0 802005b0        0     1                 .L0 
 802005b0 802005b0        0     1                 $xrv32i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
@@ -398,13 +399,13 @@
 802008e6 802008e6        0     1                 .L0 
 802008ea 802008ea        0     1                 .L0 
 802008ea 802008ea        0     1                 .L0 
-802008ea 802008ea        6     2         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-4799b9.o:(.text)
+802008ea 802008ea        6     2         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-656310.o:(.text)
 802008ea 802008ea        0     1                 .L0 
 802008ea 802008ea        0     1                 .L0 
 802008ea 802008ea        0     1                 $xrv32i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
 802008ea 802008ea        0     1                 .L0 
 802008ea 802008ea        6     1                 sbi_call
-802008f0 802008f0      16a     2         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2b1b5b.o:(.text)
+802008f0 802008f0      1ca     2         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2fa010.o:(.text)
 802008f0 802008f0        0     1                 .L0 
 802008f0 802008f0        0     1                 .L0 
 802008f0 802008f0        0     1                 $xrv32i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
@@ -413,215 +414,301 @@
 80200936 80200936        0     1                 .L0 
 80200936 80200936        0     1                 .L0 
 80200936 80200936        0     1                 .L0 
-80200936 80200936       a6     1                 create_process
-8020093a 8020093a        0     1                 .L0 
-80200946 80200946        0     1                 .L0 
-80200958 80200958        0     1                 .L0 
-80200958 80200958        0     1                 .L0 
-80200958 80200958        0     1                 .L0 
-80200960 80200960        0     1                 .L0 
-80200960 80200960        0     1                 .L0 
-80200964 80200964        0     1                 .L0 
-80200964 80200964        0     1                 .L0 
-80200966 80200966        0     1                 .L0 
-8020096c 8020096c        0     1                 .L0 
+80200936 80200936       f2     1                 create_process
+8020094c 8020094c        0     1                 .L0 
+80200956 80200956        0     1                 .L0 
+80200968 80200968        0     1                 .L0 
+80200968 80200968        0     1                 .L0 
+80200968 80200968        0     1                 .L0 
+8020096e 8020096e        0     1                 .L0 
+8020096e 8020096e        0     1                 .L0 
 80200970 80200970        0     1                 .L0 
+80200970 80200970        0     1                 .L0 
+80200972 80200972        0     1                 .L0 
+80200978 80200978        0     1                 .L0 
 8020097c 8020097c        0     1                 .L0 
-80200986 80200986        0     1                 .L0 
-80200986 80200986        0     1                 .L0 
-8020098a 8020098a        0     1                 .L0 
-8020098c 8020098c        0     1                 .L0 
-8020098c 8020098c        0     1                 .L0 
-8020098c 8020098c        0     1                 .L0 
-8020099a 8020099a        0     1                 .L0 
+80200980 80200980        0     1                 .L0 
+80200992 80200992        0     1                 .L0 
+80200992 80200992        0     1                 .L0 
+80200996 80200996        0     1                 .L0 
+80200998 80200998        0     1                 .L0 
+80200998 80200998        0     1                 .L0 
+80200998 80200998        0     1                 .L0 
 8020099e 8020099e        0     1                 .L0 
-802009a0 802009a0        0     1                 .L0 
-802009a2 802009a2        0     1                 .L0 
-802009a4 802009a4        0     1                 .L0 
+802009a6 802009a6        0     1                 .L0 
+802009a8 802009a8        0     1                 .L0 
 802009aa 802009aa        0     1                 .L0 
-802009ae 802009ae        0     1                 .L0 
+802009ac 802009ac        0     1                 .L0 
 802009b2 802009b2        0     1                 .L0 
 802009b6 802009b6        0     1                 .L0 
 802009ba 802009ba        0     1                 .L0 
 802009be 802009be        0     1                 .L0 
 802009c2 802009c2        0     1                 .L0 
+802009c4 802009c4        0     1                 .L0 
 802009c6 802009c6        0     1                 .L0 
 802009c8 802009c8        0     1                 .L0 
+802009ca 802009ca        0     1                 .L0 
 802009cc 802009cc        0     1                 .L0 
-802009d8 802009d8        0     1                 .L0 
-802009dc 802009dc        0     1                 .L0 
-802009dc 802009dc        0     1                 .L0 
-802009dc 802009dc        0     1                 .L0 
-802009dc 802009dc        0     1                 .L0 
-802009dc 802009dc        0     1                 .L0 
-802009dc 802009dc       7e     1                 yeild
+802009ce 802009ce        0     1                 .L0 
+802009d2 802009d2        0     1                 .L0 
+802009d2 802009d2        0     1                 .L0 
+802009e2 802009e2        0     1                 .L0 
+802009e2 802009e2        0     1                 .L0 
 802009e4 802009e4        0     1                 .L0 
-802009ec 802009ec        0     1                 .L0 
-802009ec 802009ec        0     1                 .L0 
-80200a02 80200a02        0     1                 .L0 
-80200a02 80200a02        0     1                 .L0 
-80200a02 80200a02        0     1                 .L0 
-80200a04 80200a04        0     1                 .L0 
-80200a06 80200a06        0     1                 .L0 
-80200a08 80200a08        0     1                 .L0 
-80200a08 80200a08        0     1                 .L0 
-80200a08 80200a08        0     1                 .L0 
-80200a20 80200a20        0     1                 .L0 
+802009e4 802009e4        0     1                 .L0 
+802009e8 802009e8        0     1                 .L0 
+802009e8 802009e8        0     1                 .L0 
+802009ea 802009ea        0     1                 .L0 
+802009ea 802009ea        0     1                 .L0 
+802009f4 802009f4        0     1                 .L0 
+802009f4 802009f4        0     1                 .L0 
+802009f6 802009f6        0     1                 .L0 
+802009fa 802009fa        0     1                 .L0 
+802009fa 802009fa        0     1                 .L0 
+802009fa 802009fa        0     1                 .L0 
+80200a16 80200a16        0     1                 .L0 
+80200a1a 80200a1a        0     1                 .L0 
 80200a24 80200a24        0     1                 .L0 
 80200a28 80200a28        0     1                 .L0 
-80200a2c 80200a2c        0     1                 .L0 
+80200a28 80200a28        0     1                 .L0 
+80200a28 80200a28        0     1                 .L0 
+80200a28 80200a28        0     1                 .L0 
+80200a28 80200a28        0     1                 .L0 
+80200a28 80200a28       92     1                 yeild
 80200a30 80200a30        0     1                 .L0 
-80200a30 80200a30        0     1                 .L0 
-80200a34 80200a34        0     1                 .L0 
-80200a34 80200a34        0     1                 .L0 
-80200a3a 80200a3a        0     1                 .L0 
-80200a3e 80200a3e        0     1                 .L0 
-80200a42 80200a42        0     1                 .L0 
-80200a46 80200a46        0     1                 .L0 
-80200a46 80200a46        0     1                 .L0 
-80200a48 80200a48        0     1                 .L0 
+80200a38 80200a38        0     1                 .L0 
+80200a38 80200a38        0     1                 .L0 
+80200a4a 80200a4a        0     1                 .L0 
+80200a4a 80200a4a        0     1                 .L0 
+80200a4a 80200a4a        0     1                 .L0 
 80200a4c 80200a4c        0     1                 .L0 
+80200a4e 80200a4e        0     1                 .L0 
 80200a50 80200a50        0     1                 .L0 
 80200a50 80200a50        0     1                 .L0 
-80200a52 80200a52        0     1                 .L0 
-80200a52 80200a52        0     1                 .L0 
-80200a52 80200a52        0     1                 .L0 
-80200a54 80200a54        0     1                 .L0 
-80200a54 80200a54        0     1                 .L0 
-80200a58 80200a58        0     1                 .L0 
-80200a58 80200a58        0     1                 .L0 
-80200a5a 80200a5a        0     1                 .L0 
-80200a5a 80200a5a        0     1                 .L0 
-80200a5c 80200a5c      280     4 .rodata
-80200a5c 80200a5c      280     1         <internal>:(.rodata.str1.1)
-80200cdc 80200cdc        4     4 .data
-80200cdc 80200cdc        4     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.data)
-80200cdc 80200cdc        4     1                 alloc_pages.next_paddr
-80200cdc 80200cdc        0     1                 $d
-80200ce0 80200ce0    40190     4 .bss
-80200ce0 80200ce0        0     1         __bss = .
-80200ce0 80200ce0       10     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.bss)
-80200ce0 80200ce0       10     1                 .L_MergedGlobals
-80200ce0 80200ce0        0     1                 $d
-80200ce0 80200ce0        4     1                 idle_process
-80200ce4 80200ce4        4     1                 current_process
-80200ce8 80200ce8        4     1                 proc_a
-80200cec 80200cec        4     1                 proc_b
-80200cf0 80200cf0    40180     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2b1b5b.o:(.bss)
-80200cf0 80200cf0        0     1                 $d
-80200cf0 80200cf0    40180     1                 processes
-80240e70 80240e70        0     1         __bss_end = .
-80240e70 80240e70        0     1 . = ALIGN(4)
-80240e70 80240e70    20000     1 . += 128 * 1024
-80260e70 80260e70        0     1 __stack_top = .
-80260e70 80260e70      190     1 . = ALIGN(4096)
-80261000 80261000        0     1 __free_ram = .
-80261000 80261000  4000000     1 . += 64 * 1024 * 1024
-84261000 84261000        0     1 __free_ram_end = .
-       0        0      54b     1 .debug_loclists
-       0        0      120     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.debug_loclists)
+80200a50 80200a50        0     1                 .L0 
+80200a6a 80200a6a        0     1                 .L0 
+80200a6e 80200a6e        0     1                 .L0 
+80200a72 80200a72        0     1                 .L0 
+80200a76 80200a76        0     1                 .L0 
+80200a7a 80200a7a        0     1                 .L0 
+80200a7a 80200a7a        0     1                 .L0 
+80200a7e 80200a7e        0     1                 .L0 
+80200a7e 80200a7e        0     1                 .L0 
+80200a8e 80200a8e        0     1                 .L0 
+80200a92 80200a92        0     1                 .L0 
+80200aa2 80200aa2        0     1                 .L0 
+80200aa6 80200aa6        0     1                 .L0 
+80200aa6 80200aa6        0     1                 .L0 
+80200aa8 80200aa8        0     1                 .L0 
+80200aac 80200aac        0     1                 .L0 
+80200ab0 80200ab0        0     1                 .L0 
+80200ab0 80200ab0        0     1                 .L0 
+80200ab2 80200ab2        0     1                 .L0 
+80200ab2 80200ab2        0     1                 .L0 
+80200ab2 80200ab2        0     1                 .L0 
+80200ab4 80200ab4        0     1                 .L0 
+80200ab4 80200ab4        0     1                 .L0 
+80200ab8 80200ab8        0     1                 .L0 
+80200ab8 80200ab8        0     1                 .L0 
+80200aba 80200aba        0     1                 .L0 
+80200aba 80200aba        0     1                 .L0 
+80200aba 80200aba       a0     2         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/paging-ca96e3.o:(.text)
+80200aba 80200aba        0     1                 .L0 
+80200aba 80200aba        0     1                 .L0 
+80200aba 80200aba        0     1                 $xrv32i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
+80200aba 80200aba        0     1                 .L0 
+80200aba 80200aba       a0     1                 map_page
+80200ac6 80200ac6        0     1                 .L0 
+80200ac8 80200ac8        0     1                 .L0 
+80200acc 80200acc        0     1                 .L0 
+80200ad0 80200ad0        0     1                 .L0 
+80200ade 80200ade        0     1                 .L0 
+80200ae0 80200ae0        0     1                 .L0 
+80200ae2 80200ae2        0     1                 .L0 
+80200ae2 80200ae2        0     1                 .L0 
+80200ae6 80200ae6        0     1                 .L0 
+80200ae8 80200ae8        0     1                 .L0 
+80200ae8 80200ae8        0     1                 .L0 
+80200ae8 80200ae8        0     1                 .L0 
+80200aee 80200aee        0     1                 .L0 
+80200af0 80200af0        0     1                 .L0 
+80200af4 80200af4        0     1                 .L0 
+80200b02 80200b02        0     1                 .L0 
+80200b04 80200b04        0     1                 .L0 
+80200b06 80200b06        0     1                 .L0 
+80200b06 80200b06        0     1                 .L0 
+80200b0a 80200b0a        0     1                 .L0 
+80200b0c 80200b0c        0     1                 .L0 
+80200b0c 80200b0c        0     1                 .L0 
+80200b0c 80200b0c        0     1                 .L0 
+80200b18 80200b18        0     1                 .L0 
+80200b18 80200b18        0     1                 .L0 
+80200b1e 80200b1e        0     1                 .L0 
+80200b1e 80200b1e        0     1                 .L0 
+80200b22 80200b22        0     1                 .L0 
+80200b24 80200b24        0     1                 .L0 
+80200b24 80200b24        0     1                 .L0 
+80200b28 80200b28        0     1                 .L0 
+80200b28 80200b28        0     1                 .L0 
+80200b2c 80200b2c        0     1                 .L0 
+80200b2e 80200b2e        0     1                 .L0 
+80200b34 80200b34        0     1                 .L0 
+80200b34 80200b34        0     1                 .L0 
+80200b3e 80200b3e        0     1                 .L0 
+80200b42 80200b42        0     1                 .L0 
+80200b4a 80200b4a        0     1                 .L0 
+80200b56 80200b56        0     1                 .L0 
+80200b5a 80200b5a        0     1                 .L0 
+80200b5a 80200b5a        0     1                 .L0 
+80200b5c 80200b5c      2cd     4 .rodata
+80200b5c 80200b5c      2cd     1         <internal>:(.rodata.str1.1)
+80200e2c 80200e2c        4     4 .data
+80200e2c 80200e2c        4     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.data)
+80200e2c 80200e2c        4     1                 alloc_pages.next_paddr
+80200e2c 80200e2c        0     1                 $d
+80200e30 80200e30   201010     4 .bss
+80200e30 80200e30        0     1         __bss = .
+80200e30 80200e30       10     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.bss)
+80200e30 80200e30       10     1                 .L_MergedGlobals
+80200e30 80200e30        0     1                 $d
+80200e30 80200e30        4     1                 idle_process
+80200e34 80200e34        4     1                 current_process
+80200e38 80200e38        4     1                 proc_a
+80200e3c 80200e3c        4     1                 proc_b
+80200e40 80200e40   201000     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2fa010.o:(.bss)
+80200e40 80200e40        0     1                 $d
+80200e40 80200e40   201000     1                 processes
+80401e40 80401e40        0     1         __bss_end = .
+80401e40 80401e40        0     1 . = ALIGN(4)
+80401e40 80401e40    20000     1 . += 128 * 1024
+80421e40 80421e40        0     1 __stack_top = .
+80421e40 80421e40      1c0     1 . = ALIGN(4096)
+80422000 80422000        0     1 __free_ram = .
+80422000 80422000  4000000     1 . += 64 * 1024 * 1024
+84422000 84422000        0     1 __free_ram_end = .
+       0        0      63f     1 .debug_loclists
+       0        0      120     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.debug_loclists)
        0        0        0     1                 $d
        c        c        0     1                 .L0 
-     120      120      2db     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2077d2.o:(.debug_loclists)
+     120      120      2db     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2c73b3.o:(.debug_loclists)
      120      120        0     1                 $d
      12c      12c        0     1                 .L0 
-     3fb      3fb       30     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-4799b9.o:(.debug_loclists)
+     3fb      3fb       30     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-656310.o:(.debug_loclists)
      3fb      3fb        0     1                 $d
      407      407        0     1                 .L0 
-     42b      42b      120     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2b1b5b.o:(.debug_loclists)
+     42b      42b      155     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2fa010.o:(.debug_loclists)
      42b      42b        0     1                 $d
      437      437        0     1                 .L0 
-       0        0      619     1 .debug_abbrev
-       0        0      21c     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.debug_abbrev)
+     580      580       bf     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/paging-ca96e3.o:(.debug_loclists)
+     580      580        0     1                 $d
+     58c      58c        0     1                 .L0 
+       0        0      722     1 .debug_abbrev
+       0        0      21c     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.debug_abbrev)
        0        0        0     1                 $d
-     21c      21c      1f9     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2077d2.o:(.debug_abbrev)
+     21c      21c      1f9     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2c73b3.o:(.debug_abbrev)
      21c      21c        0     1                 $d
-     415      415       95     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-4799b9.o:(.debug_abbrev)
+     415      415       95     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-656310.o:(.debug_abbrev)
      415      415        0     1                 $d
-     4aa      4aa      16f     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2b1b5b.o:(.debug_abbrev)
+     4aa      4aa      182     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2fa010.o:(.debug_abbrev)
      4aa      4aa        0     1                 $d
-       0        0      e3e     1 .debug_info
-       0        0      59a     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.debug_info)
+     62c      62c       f6     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/paging-ca96e3.o:(.debug_abbrev)
+     62c      62c        0     1                 $d
+       0        0      ffe     1 .debug_info
+       0        0      5a8     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.debug_info)
        0        0        0     1                 $d
-     59a      59a      609     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2077d2.o:(.debug_info)
-     59a      59a        0     1                 $d
-     ba3      ba3       fa     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-4799b9.o:(.debug_info)
-     ba3      ba3        0     1                 $d
-     c9d      c9d      1a1     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2b1b5b.o:(.debug_info)
-     c9d      c9d        0     1                 $d
-       0        0       82     1 .debug_rnglists
-       0        0       1f     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.debug_rnglists)
+     5a8      5a8      609     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2c73b3.o:(.debug_info)
+     5a8      5a8        0     1                 $d
+     bb1      bb1       fa     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-656310.o:(.debug_info)
+     bb1      bb1        0     1                 $d
+     cab      cab      223     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2fa010.o:(.debug_info)
+     cab      cab        0     1                 $d
+     ece      ece      130     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/paging-ca96e3.o:(.debug_info)
+     ece      ece        0     1                 $d
+       0        0       8c     1 .debug_rnglists
+       0        0       1f     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.debug_rnglists)
        0        0        0     1                 $d
        c        c        0     1                 .L0 
-      1f       1f       43     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2077d2.o:(.debug_rnglists)
+      1f       1f       43     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2c73b3.o:(.debug_rnglists)
       1f       1f        0     1                 $d
       2b       2b        0     1                 .L0 
-      62       62       20     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2b1b5b.o:(.debug_rnglists)
+      62       62       2a     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2fa010.o:(.debug_rnglists)
       62       62        0     1                 $d
       6e       6e        0     1                 .L0 
-       0        0      2f0     1 .debug_str_offsets
-       0        0      144     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.debug_str_offsets)
+       0        0      364     1 .debug_str_offsets
+       0        0      148     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.debug_str_offsets)
        0        0        0     1                 $d
        8        8        0     1                 .L0 
-     144      144       c0     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2077d2.o:(.debug_str_offsets)
-     144      144        0     1                 $d
-     14c      14c        0     1                 .L0 
-     204      204       6c     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-4799b9.o:(.debug_str_offsets)
-     204      204        0     1                 $d
-     20c      20c        0     1                 .L0 
-     270      270       80     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2b1b5b.o:(.debug_str_offsets)
-     270      270        0     1                 $d
-     278      278        0     1                 .L0 
-       0        0      3b4     1 .debug_str
-       0        0      3b4     1         <internal>:(.debug_str)
-       0        0      1b0     1 .debug_addr
-       0        0       e4     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.debug_addr)
+     148      148       c0     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2c73b3.o:(.debug_str_offsets)
+     148      148        0     1                 $d
+     150      150        0     1                 .L0 
+     208      208       6c     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-656310.o:(.debug_str_offsets)
+     208      208        0     1                 $d
+     210      210        0     1                 .L0 
+     274      274       98     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2fa010.o:(.debug_str_offsets)
+     274      274        0     1                 $d
+     27c      27c        0     1                 .L0 
+     30c      30c       58     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/paging-ca96e3.o:(.debug_str_offsets)
+     30c      30c        0     1                 $d
+     314      314        0     1                 .L0 
+       0        0      404     1 .debug_str
+       0        0      404     1         <internal>:(.debug_str)
+       0        0      1e0     1 .debug_addr
+       0        0       e4     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.debug_addr)
        0        0        0     1                 $d
        8        8        0     1                 .L0 
-      e4       e4       90     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2077d2.o:(.debug_addr)
+      e4       e4       90     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2c73b3.o:(.debug_addr)
       e4       e4        0     1                 $d
       ec       ec        0     1                 .L0 
-     174      174        c     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-4799b9.o:(.debug_addr)
+     174      174        c     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-656310.o:(.debug_addr)
      174      174        0     1                 $d
      17c      17c        0     1                 .L0 
-     180      180       30     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2b1b5b.o:(.debug_addr)
+     180      180       38     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2fa010.o:(.debug_addr)
      180      180        0     1                 $d
      188      188        0     1                 .L0 
+     1b8      1b8       28     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/paging-ca96e3.o:(.debug_addr)
+     1b8      1b8        0     1                 $d
+     1c0      1c0        0     1                 .L0 
        0        0       3b     1 .comment
        0        0       3b     1         <internal>:(.comment)
        0        0       4e     1 .riscv.attributes
        0        0       4e     1         <internal>:(.riscv.attributes)
-       0        0      220     4 .debug_frame
-       0        0       d4     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.debug_frame)
+       0        0      278     4 .debug_frame
+       0        0       d4     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.debug_frame)
        0        0        0     1                 .L0 
        0        0        0     1                 $d
-      d4       d4       d8     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2077d2.o:(.debug_frame)
+      d4       d4       d8     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2c73b3.o:(.debug_frame)
       d4       d4        0     1                 .L0 
       d4       d4        0     1                 $d
-     1ac      1ac       24     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-4799b9.o:(.debug_frame)
+     1ac      1ac       24     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-656310.o:(.debug_frame)
      1ac      1ac        0     1                 .L0 
      1ac      1ac        0     1                 $d
-     1d0      1d0       50     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2b1b5b.o:(.debug_frame)
+     1d0      1d0       6c     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2fa010.o:(.debug_frame)
      1d0      1d0        0     1                 .L0 
      1d0      1d0        0     1                 $d
-       0        0      981     1 .debug_line
-       0        0      3f1     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-0de5b3.o:(.debug_line)
+     23c      23c       3c     4         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/paging-ca96e3.o:(.debug_frame)
+     23c      23c        0     1                 .L0 
+     23c      23c        0     1                 $d
+       0        0      b3d     1 .debug_line
+       0        0      3f1     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel-832c65.o:(.debug_line)
        0        0        0     1                 .Lline_table_start0
        0        0        0     1                 $d
-     3f1      3f1      37f     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2077d2.o:(.debug_line)
+     3f1      3f1      37f     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/common-2c73b3.o:(.debug_line)
      3f1      3f1        0     1                 .Lline_table_start0
      3f1      3f1        0     1                 $d
-     770      770       73     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-4799b9.o:(.debug_line)
+     770      770       73     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/kernel_utils-656310.o:(.debug_line)
      770      770        0     1                 .Lline_table_start0
      770      770        0     1                 $d
-     7e3      7e3      19e     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2b1b5b.o:(.debug_line)
+     7e3      7e3      22b     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/process-2fa010.o:(.debug_line)
      7e3      7e3        0     1                 .Lline_table_start0
      7e3      7e3        0     1                 $d
-       0        0       c7     1 .debug_line_str
-       0        0       c7     1         <internal>:(.debug_line_str)
-       0        0      5e0     4 .symtab
-       0        0      5e0     4         <internal>:(.symtab)
+     a0e      a0e      12f     1         /var/folders/ms/c3gws13x6g30xj_bkl1m4ycr0000gn/T/paging-ca96e3.o:(.debug_line)
+     a0e      a0e        0     1                 .Lline_table_start0
+     a0e      a0e        0     1                 $d
+       0        0       d9     1 .debug_line_str
+       0        0       d9     1         <internal>:(.debug_line_str)
+       0        0      6e0     4 .symtab
+       0        0      6e0     4         <internal>:(.symtab)
        0        0       dc     1 .shstrtab
        0        0       dc     1         <internal>:(.shstrtab)
-       0        0      339     1 .strtab
-       0        0      339     1         <internal>:(.strtab)
+       0        0      3ba     1 .strtab
+       0        0      3ba     1         <internal>:(.strtab)

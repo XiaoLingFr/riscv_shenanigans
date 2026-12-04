@@ -71,9 +71,16 @@ pcb_t *create_process(uintptr_t program_counter){
     }
     stack_pointer[0] = (uint32_t) program_counter;
 
+    uint32_t *page_table = (uint32_t *) alloc_pages(1);
+    for (paddr_t paddr = (paddr_t) __kernel_base;
+        paddr < (paddr_t) __free_ram_end; paddr += PAGE_SIZE)
+        map_page(page_table, paddr, paddr, PAGE_R | PAGE_W | PAGE_X);
+
     proc->pid = i + 1;
     proc->state = PROCESS_USABLE;
     proc->sp = (uint32_t) stack_pointer;
+    proc->page_table = page_table;
+    
     return proc;
 }
 
@@ -92,9 +99,13 @@ void yeild(){
     }
 
     __asm__ __volatile__(
+        "sfence.vma\n"
+        "csrw satp, %[satp]\n"
+        "sfence.vma\n"
         "csrw sscratch, %[sscratch]\n"
         :
-        : [sscratch] "r" ((uint32_t) &next_process->stack[sizeof(next_process->stack)])
+        : [satp] "r" (SATP_SV32 | ((uint32_t) next_process->page_table >> OFFSET_BITS)),
+          [sscratch] "r" ((uint32_t) &next_process->stack[sizeof(next_process->stack)])
     );
 
     //dispatch process

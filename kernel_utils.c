@@ -1,3 +1,5 @@
+#include <stddef.h>
+#include <stdint.h>
 #include "kernel_utils.h"
 
 sbiret_t sbi_call(
