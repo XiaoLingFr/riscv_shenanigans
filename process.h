@@ -9,8 +9,11 @@
 
 #define PROCESS_UNUSED  0
 #define PROCESS_USABLE  1
+#define PROCESS_EXITED  2
 
 #define PROCESS_STACK_SIZE 8192
+
+#define SSTATUS_SPIE (1 << 5)
 
 extern char __kernel_base[];
 
@@ -26,5 +29,5 @@ extern pcb_t *idle_process;
 extern pcb_t *current_process;
 
 void switch_context(uint32_t *prev_sp, uint32_t *next_sp);
-pcb_t *create_process(uintptr_t program_counter);
+pcb_t *create_process(const void *image, size_t image_size);
 void yeild();

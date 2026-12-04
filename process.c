@@ -9,6 +9,17 @@
 
 pcb_t processes[PROCESS_MAX];
 
+__attribute__((naked)) void user_entry(void) {
+    __asm__ __volatile__(
+        "csrw sepc, %[sepc]        \n"
+        "csrw sstatus, %[sstatus]  \n"
+        "sret                      \n"
+        :
+        : [sepc] "r" (USER_BASE),
+          [sstatus] "r" (SSTATUS_SPIE)
+    );
+}
+
 __attribute__((naked)) void switch_context(uint32_t *prev_sp, uint32_t *next_sp) {
     __asm__ __volatile__(
         // Save callee-saved registers onto the current process's stack.
@@ -50,7 +61,7 @@ __attribute__((naked)) void switch_context(uint32_t *prev_sp, uint32_t *next_sp)
     );
 }
 
-pcb_t *create_process(uintptr_t program_counter){
+pcb_t *create_process(const void *image, size_t image_size){
     pcb_t *proc = NULL;
     int i = 0;
     for(; i < PROCESS_MAX; i++){
@@ -69,12 +80,29 @@ pcb_t *create_process(uintptr_t program_counter){
     for(int i = 1; i<=12; i++){
         stack_pointer[i] = 0x57A12700;
     }
-    stack_pointer[0] = (uint32_t) program_counter;
+    stack_pointer[0] = (uint32_t) user_entry;
 
+    //create a page table
     uint32_t *page_table = (uint32_t *) alloc_pages(1);
+    
+    //Map kernel pages
     for (paddr_t paddr = (paddr_t) __kernel_base;
         paddr < (paddr_t) __free_ram_end; paddr += PAGE_SIZE)
         map_page(page_table, paddr, paddr, PAGE_R | PAGE_W | PAGE_X);
+    
+    //map userland pages
+    for (uint32_t off = 0; off < image_size; off += PAGE_SIZE) {
+        paddr_t page = alloc_pages(1);
+
+        // Handle the case where the data to be copied is smaller than the
+        // page size.
+        size_t remaining = image_size - off;
+        size_t copy_size = PAGE_SIZE <= remaining ? PAGE_SIZE : remaining;
+
+        // Fill and map the page.
+        memcpy((void *) page, image + off, copy_size);
+        map_page(page_table, USER_BASE + off, page, PAGE_U | PAGE_R | PAGE_W | PAGE_X);
+    }
 
     proc->pid = i + 1;
     proc->state = PROCESS_USABLE;

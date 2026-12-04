@@ -5,35 +5,10 @@
 #include "common.h"
 #include "paging.h"
 
+extern char _binary_userland_shell_bin_start[], _binary_userland_shell_bin_size[];
+
 pcb_t *idle_process;
 pcb_t *current_process;
-
-//test
-void delay(void) {
-    for (int i = 0; i < 30000000; i++)
-        __asm__ __volatile__("nop"); // do nothing
-}
-
-pcb_t *proc_a;
-pcb_t *proc_b;
-
-void proc_a_entry(void) {
-    printf("starting process A\n");
-    while (1) {
-        printf("A ");
-        delay();
-        yeild();
-    }
-}
-
-void proc_b_entry(void) {
-    printf("starting process B\n");
-    while (1) {
-        printf("B ");
-        delay();
-        yeild();
-    }
-}
 
 void handle_trap(struct trap_frame *f);
 void kernel_entry(void);
@@ -61,10 +36,13 @@ void kernel_main(){
         //note: we should probably implement a dynamic reader instead of a fixed free ram size.
     
         //set something as idle process
-    idle_process = create_process((uint32_t) NULL);
+    idle_process = create_process(NULL, 0);
     idle_process->pid = 0;
     current_process = idle_process;
     
+    //start the shell
+    create_process(_binary_userland_shell_bin_start, (size_t)_binary_userland_shell_bin_size); //note: userland is written here because objcpy uses the entire directory
+
     //kernel starts
     const char *s = "\n\nHello world!\n";
     puts(s);
@@ -75,10 +53,6 @@ void kernel_main(){
         printf("alloc_pages test: paddr0=%x\n", paddr0);
         printf("alloc_pages test: paddr1=%x\n", paddr1);
     */
-
-    proc_a = create_process((uint32_t) proc_a_entry);
-    proc_b = create_process((uint32_t) proc_b_entry);
-
     yeild();
 
     PANIC("No other processes???");
@@ -95,12 +69,33 @@ void boot(){
     );
 }
 
+void handle_syscall(struct trap_frame *f) {
+    switch (f->a3) {
+        case SYS_PUTCHAR:
+            putchar(f->a0);
+            break;
+        case SYS_EXIT:
+            printf("Process %d exited with status: %x\n", current_process->pid, f->a1);
+            current_process->state = PROCESS_EXITED;
+            yeild();
+
+            PANIC("Process cannot reach here.");
+            break;
+        default:
+            PANIC("unexpected syscall a3=%x\n", f->a3);
+    }
+}
+
 void handle_trap(struct trap_frame *f) {
     uint32_t scause = READ_CSR(scause);
     uint32_t stval = READ_CSR(stval);
     uint32_t user_pc = READ_CSR(sepc);
 
     switch(scause){
+        case SCAUSE_ECALL:
+            handle_syscall(f);
+            user_pc += 4;
+            break;
         default:
             printf("\n");
             printf("Return Address: %x\n", f->ra);
@@ -114,6 +109,7 @@ void handle_trap(struct trap_frame *f) {
             PANIC("unexpected trap scause=%x, stval=%x, program_counter=%x\n", scause, stval, user_pc);
             break;
     }
+    WRITE_CSR(sepc, user_pc);
 }
 
 __attribute__((naked))

@@ -3,6 +3,8 @@
 #include <stddef.h>
 #include "common.h"
 
+#define USER_BASE 0x1000000
+
 #define PANIC(fmt, ...)                                                         \
     do{                                                                         \
         printf("PANIC: %s:%d: " fmt "\n", __FILE__, __LINE__, ##__VA_ARGS__);   \
@@ -10,6 +12,15 @@
             __asm__ __volatile__("wfi\n");                                      \
         }                                                                       \
     }while(0)
+
+#define SCAUSE_ECALL 8
+
+/*
+    SYSCALL NUMBERS
+*/
+
+#define SYS_PUTCHAR 1
+#define SYS_EXIT    3
 
 typedef struct sbiret {
     long error;
