@@ -19,7 +19,7 @@ pcb_t *proc_b;
 void proc_a_entry(void) {
     printf("starting process A\n");
     while (1) {
-        printf("A\t");
+        printf("A ");
         delay();
         yeild();
     }
@@ -28,7 +28,7 @@ void proc_a_entry(void) {
 void proc_b_entry(void) {
     printf("starting process B\n");
     while (1) {
-        printf("B\t");
+        printf("B ");
         delay();
         yeild();
     }
