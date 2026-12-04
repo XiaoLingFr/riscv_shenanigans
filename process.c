@@ -94,7 +94,7 @@ void yeild(){
     __asm__ __volatile__(
         "csrw sscratch, %[sscratch]\n"
         :
-        : [sscratch] "r" ((uint32_t) &next->stack[sizeof(next->stack)])
+        : [sscratch] "r" ((uint32_t) &next_process->stack[sizeof(next_process->stack)])
     );
 
     //dispatch process
