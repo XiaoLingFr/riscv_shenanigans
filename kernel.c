@@ -1,7 +1,38 @@
 #include "kernel_utils.h"
+#include "process.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "common.h"
+
+pcb_t *idle_process = NULL;
+pcb_t *current_process = NULL;
+
+//test
+void delay(void) {
+    for (int i = 0; i < 30000000; i++)
+        __asm__ __volatile__("nop"); // do nothing
+}
+
+pcb_t *proc_a;
+pcb_t *proc_b;
+
+void proc_a_entry(void) {
+    printf("starting process A\n");
+    while (1) {
+        putchar('A');
+        delay();
+        yeild();
+    }
+}
+
+void proc_b_entry(void) {
+    printf("starting process B\n");
+    while (1) {
+        putchar('B');
+        delay();
+        yeild();
+    }
+}
 
 void handle_trap(struct trap_frame *f);
 void kernel_entry(void);
@@ -31,6 +62,11 @@ void kernel_main(){
     WRITE_CSR(stvec, (uint32_t) kernel_entry);
         //note: we should probably implement a dynamic reader instead of a fixed free ram size.
     
+        //set something as idle process
+    pcb_t *idle_process = create_process((uint32_t) NULL);
+    idle_process->pid = 0;
+    pcb_t *current_process = idle_process;
+    
     //kernel starts
     const char *s = "\n\nHello world!\n";
     puts(s);
@@ -42,9 +78,12 @@ void kernel_main(){
         printf("alloc_pages test: paddr1=%x\n", paddr1);
     */
 
-    for(;;){
-        __asm__ __volatile__("wfi\n");
-    }
+    proc_a = create_process((uint32_t) proc_a_entry);
+    proc_b = create_process((uint32_t) proc_b_entry);
+    proc_a_entry();
+
+    yeild();
+    PANIC("No other processes???");
 }
 
 __attribute__((section(".text.boot")))
