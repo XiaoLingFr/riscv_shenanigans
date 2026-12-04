@@ -91,6 +91,12 @@ void yeild(){
         return;
     }
 
+    __asm__ __volatile__(
+        "csrw sscratch, %[sscratch]\n"
+        :
+        : [sscratch] "r" ((uint32_t) &next->stack[sizeof(next->stack)])
+    );
+
     //dispatch process
     pcb_t *previous_process = current_process;
     current_process = next_process;
