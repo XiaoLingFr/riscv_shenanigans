@@ -1,5 +1,6 @@
 #include "process.h"
 #include "kernel_utils.h"
+#include "common.h"
 #include <stdint.h>
 #include <stddef.h>
 
@@ -63,21 +64,13 @@ pcb_t *create_process(uintptr_t program_counter){
         PANIC("Not enough space for process count");
     }
 
-    uint32_t *stack_pointer = (uint32_t *) &proc->stack[sizeof(proc->stack)];
-    *--stack_pointer = 0x57A12700;
-    *--stack_pointer = 0x57A12700;
-    *--stack_pointer = 0x57A12700;
-    *--stack_pointer = 0x57A12700;
-    *--stack_pointer = 0x57A12700;
-    *--stack_pointer = 0x57A12700;
-    *--stack_pointer = 0x57A12700;
-    *--stack_pointer = 0x57A12700;
-    *--stack_pointer = 0x57A12700;
-    *--stack_pointer = 0x57A12700;
-    *--stack_pointer = 0x57A12700;
-    *--stack_pointer = 0x57A12700;
+    uint32_t *stack_pointer = (uint32_t *)(proc->stack + PROCESS_STACK_SIZE);
+    stack_pointer = stack_pointer - 13;
+    for(int i = 1; i<=12; i++){
+        stack_pointer[i] = 0x57A12700;
+    }
+    stack_pointer[0] = (uint32_t) program_counter;
 
-    *--stack_pointer = (uint32_t) program_counter;
     proc->pid = i + 1;
     proc->state = PROCESS_USABLE;
     proc->sp = (uint32_t) stack_pointer;
@@ -90,6 +83,7 @@ void yeild(){
         pcb_t *check= &processes[(current_process->pid + i) % PROCESS_MAX];
         if(check->state == PROCESS_USABLE && check->pid > 0){
             next_process = check;
+            break;
         }
     }
 

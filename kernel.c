@@ -4,8 +4,8 @@
 #include <stdint.h>
 #include "common.h"
 
-pcb_t *idle_process = NULL;
-pcb_t *current_process = NULL;
+pcb_t *idle_process;
+pcb_t *current_process;
 
 //test
 void delay(void) {
@@ -19,7 +19,7 @@ pcb_t *proc_b;
 void proc_a_entry(void) {
     printf("starting process A\n");
     while (1) {
-        putchar('A');
+        printf("A\t");
         delay();
         yeild();
     }
@@ -28,7 +28,7 @@ void proc_a_entry(void) {
 void proc_b_entry(void) {
     printf("starting process B\n");
     while (1) {
-        putchar('B');
+        printf("B\t");
         delay();
         yeild();
     }
@@ -63,9 +63,9 @@ void kernel_main(){
         //note: we should probably implement a dynamic reader instead of a fixed free ram size.
     
         //set something as idle process
-    pcb_t *idle_process = create_process((uint32_t) NULL);
+    idle_process = create_process((uint32_t) NULL);
     idle_process->pid = 0;
-    pcb_t *current_process = idle_process;
+    current_process = idle_process;
     
     //kernel starts
     const char *s = "\n\nHello world!\n";
@@ -80,9 +80,9 @@ void kernel_main(){
 
     proc_a = create_process((uint32_t) proc_a_entry);
     proc_b = create_process((uint32_t) proc_b_entry);
-    proc_a_entry();
 
     yeild();
+
     PANIC("No other processes???");
 }
 
@@ -104,7 +104,16 @@ void handle_trap(struct trap_frame *f) {
 
     switch(scause){
         default:
-            PANIC("unexpected trap scause=%x, stval=%x, sepc=%x\n", scause, stval, user_pc);
+            printf("\n");
+            printf("Return Address: %x\n", f->ra);
+            printf("Global Pointer: %x\n", f->gp);
+            printf("Thread Pointer: %x\n", f->tp);
+
+            printf("Temporary Registers:\tT0: %x\tT1: %x\tT2: %x\tT3: %x\nTemporary Registers:\tT4: %x\tT5: %x\tT6: %x\t\n", f->t0, f->t1,f->t2,f->t3,f->t4,f->t5,f->t6);
+            printf("Argument  Registers:\tA0: %x\tA1: %x\tA2: %x\tA3: %x\nArgument  Registers:\tA4: %x\tA5: %x\tA6: %x\tA7: %x\n", f->a0, f->a1,f->a2,f->a3,f->a4,f->a5,f->a6,f->a7);
+            printf("Callee    Registers:\tS0: %x\tS1: %x\tS2: %x\tS3: %x\nCallee    Registers:\tS4: %x\tS5: %x\tS6: %x\tS7: %x\n", f->s0, f->s1,f->s2,f->s3,f->s4,f->s5,f->s6,f->s7);
+
+            PANIC("unexpected trap scause=%x, stval=%x, program_counter=%x\n", scause, stval, user_pc);
             break;
     }
 }

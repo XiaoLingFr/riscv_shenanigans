@@ -9,11 +9,13 @@
 #define PROCESS_UNUSED  0
 #define PROCESS_USABLE  1
 
+#define PROCESS_STACK_SIZE 8192
+
 typedef struct process_control_block {
     int pid;
     int state;
     vaddr_t sp;
-    uint8_t stack[8192];
+    uint8_t stack[PROCESS_STACK_SIZE];
 } pcb_t;
 
 extern pcb_t *idle_process;
